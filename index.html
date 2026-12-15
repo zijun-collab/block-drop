@@ -32,6 +32,11 @@
           <div><span>Level</span><strong id="level">1</strong></div>
           <div><span>Best</span><strong id="best">0</strong></div>
         </section>
+        <section class="panel sound">
+          <h2>Sound</h2>
+          <button id="sound-btn" class="toggle" type="button" aria-pressed="true">🔊 Sound on</button>
+          <button id="ocean-btn" class="toggle" type="button" aria-pressed="false">🌊 Ocean off</button>
+        </section>
         <section class="panel keys">
           <h2>Controls</h2>
           <ul>
@@ -40,6 +45,7 @@
             <li><kbd>↓</kbd> soft drop</li>
             <li><kbd>Space</kbd> hard drop</li>
             <li><kbd>P</kbd> pause</li>
+            <li><kbd>M</kbd> mute · <kbd>O</kbd> ocean</li>
           </ul>
         </section>
       </aside>
@@ -52,6 +58,7 @@
       <button data-action="drop" type="button">⤓</button>
     </div>
   </main>
+  <script src="audio.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

@@ -22,6 +22,8 @@
 
   const LINE_POINTS = [0, 100, 300, 500, 800];
 
+  const sfx = name => window.SurfAudio && window.SurfAudio.play(name);
+
   const board = document.getElementById('board');
   const ctx = board.getContext('2d');
   const nextCanvas = document.getElementById('next');
@@ -93,13 +95,14 @@
   const rotateCW = m => m[0].map((_, i) => m.map(r => r[i]).reverse());
 
   function tryRotate() {
-    if (SHAPES[piece.t].kind === 'castle') return; // the square doesn't need rotating
+    if (SHAPES[piece.t].kind === 'castle') return false; // the square doesn't need rotating
     const r = rotateCW(piece.m);
     for (const dx of [0, -1, 1, -2, 2]) {          // simple wall kicks
       if (!collides(r, piece.x + dx, piece.y)) {
-        piece.m = r; piece.x += dx; return;
+        piece.m = r; piece.x += dx; return true;
       }
     }
+    return false;
   }
 
   function move(dx, dy) {
@@ -109,7 +112,8 @@
     return false;
   }
 
-  function lock() {
+  function lock(sound = 'land') {
+    sfx(sound);
     piece.m.forEach((row, y) => row.forEach((cell, x) => {
       if (cell && piece.y + y >= 0) {
         grid[piece.y + y][piece.x + x] = { ...cell, conn: connOf(piece.m, x, y) };
@@ -118,8 +122,10 @@
     piece = null;
     const full = [];
     grid.forEach((row, y) => { if (row.every(Boolean)) full.push(y); });
-    if (full.length) clearing = { rows: full, start: now };
-    else spawn();
+    if (full.length) {
+      clearing = { rows: full, start: now };
+      sfx(full.length >= 4 ? 'bigclear' : 'clear');
+    } else spawn();
   }
 
   // Runs after the foam sweep animation: removes rows, scores, spawns.
@@ -135,9 +141,11 @@
     while (grid.length < ROWS) grid.unshift(Array(COLS).fill(null));
 
     const cleared = rows.length;
+    const oldLevel = level;
     lines += cleared;
     score += LINE_POINTS[cleared] * level;
     level = Math.floor(lines / 10) + 1;
+    if (level > oldLevel) sfx('levelup');
     updateStats();
     spawn();
   }
@@ -153,7 +161,7 @@
     while (move(0, 1)) d++;
     score += d * 2;
     updateStats();
-    lock();
+    lock('drop');
     dropTimer = 0;
   }
 
@@ -465,11 +473,14 @@
     running = true; paused = false;
     overlay.classList.add('hidden');
     dropTimer = 0;
+    if (window.SurfAudio) window.SurfAudio.unlock();
+    sfx('start');
   }
 
   function gameOver() {
     running = false;
     piece = null;
+    sfx('gameover');
     overlayTitle.textContent = `Wipeout!\nScore: ${score}`;
     startBtn.textContent = 'Paddle out again';
     overlay.classList.remove('hidden');
@@ -486,10 +497,10 @@
   function act(action) {
     if (!running || paused || !piece) return;
     switch (action) {
-      case 'left': move(-1, 0); break;
-      case 'right': move(1, 0); break;
+      case 'left': if (move(-1, 0)) sfx('move'); break;
+      case 'right': if (move(1, 0)) sfx('move'); break;
       case 'down': softDrop(); break;
-      case 'rotate': tryRotate(); break;
+      case 'rotate': if (tryRotate()) sfx('rotate'); break;
       case 'drop': hardDrop(); break;
     }
   }
@@ -503,6 +514,8 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') { togglePause(); return; }
     if (e.key === 'Enter' && !running) { start(); return; }
+    if ((e.key === 'm' || e.key === 'M') && window.SurfAudio) { window.SurfAudio.toggleMute(); return; }
+    if ((e.key === 'o' || e.key === 'O') && window.SurfAudio) { window.SurfAudio.toggleOcean(); return; }
     const a = KEYS[e.key];
     if (a) { e.preventDefault(); act(a); }
   });
@@ -514,6 +527,20 @@
   document.querySelectorAll('.touch button').forEach(b => {
     b.addEventListener('pointerdown', e => { e.preventDefault(); act(b.dataset.action); });
   });
+
+  // Sound toggles
+  const soundBtn = document.getElementById('sound-btn');
+  const oceanBtn = document.getElementById('ocean-btn');
+  if (window.SurfAudio && soundBtn && oceanBtn) {
+    soundBtn.addEventListener('click', () => { window.SurfAudio.toggleMute(); soundBtn.blur(); });
+    oceanBtn.addEventListener('click', () => { window.SurfAudio.toggleOcean(); oceanBtn.blur(); });
+    window.SurfAudio.onChange(p => {
+      soundBtn.textContent = p.muted ? '🔇 Sound off' : '🔊 Sound on';
+      soundBtn.setAttribute('aria-pressed', String(!p.muted));
+      oceanBtn.textContent = p.ocean ? '🌊 Ocean on' : '🌊 Ocean off';
+      oceanBtn.setAttribute('aria-pressed', String(p.ocean));
+    });
+  }
 
   grid = emptyGrid();
   requestAnimationFrame(loop);
