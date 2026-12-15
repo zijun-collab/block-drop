@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Block Drop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>Block Drop</h1>
+    <div class="layout">
+      <div class="board-wrap">
+        <canvas id="board" width="300" height="600" aria-label="Game board"></canvas>
+        <div id="overlay" class="overlay">
+          <p id="overlay-title">Block Drop</p>
+          <button id="start-btn" type="button">Start</button>
+        </div>
+      </div>
+      <aside class="side">
+        <section class="panel">
+          <h2>Next</h2>
+          <canvas id="next" width="120" height="120" aria-label="Next piece"></canvas>
+        </section>
+        <section class="panel stats">
+          <div><span>Score</span><strong id="score">0</strong></div>
+          <div><span>Lines</span><strong id="lines">0</strong></div>
+          <div><span>Level</span><strong id="level">1</strong></div>
+          <div><span>Best</span><strong id="best">0</strong></div>
+        </section>
+        <section class="panel keys">
+          <h2>Controls</h2>
+          <ul>
+            <li><kbd>←</kbd> <kbd>→</kbd> move</li>
+            <li><kbd>↑</kbd> / <kbd>X</kbd> rotate</li>
+            <li><kbd>↓</kbd> soft drop</li>
+            <li><kbd>Space</kbd> hard drop</li>
+            <li><kbd>P</kbd> pause</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+    <div class="touch" aria-label="Touch controls">
+      <button data-action="left" type="button">◀</button>
+      <button data-action="rotate" type="button">⟳</button>
+      <button data-action="right" type="button">▶</button>
+      <button data-action="down" type="button">▼</button>
+      <button data-action="drop" type="button">⤓</button>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
