@@ -1,12 +1,26 @@
-# Block Drop
+# Surf Stack
 
-A small falling-block puzzle game built with plain HTML, CSS and JavaScript — no build step, no dependencies.
+A small surf-themed falling-block puzzle game built with plain HTML, CSS and JavaScript — no build step, no dependencies.
 
 Built as a demo of using Claude Code (and Codex) to design, code, publish and launch a project on GitHub.
 
 ## Play
 
-Open `index.html` in a browser, or play the GitHub Pages build linked in the repo's About section.
+**https://zijun-collab.github.io/block-drop/**
+
+Or open `index.html` in a browser.
+
+## The pieces
+
+| Shape | Looks like |
+| --- | --- |
+| Straight | Surfboard |
+| T | Palm tree with coconuts |
+| L / J | Leaning palm trees |
+| S / Z | Breaking waves |
+| Square | Sandcastle |
+
+Pieces are drawn in code on the canvas (no image files). Each square remembers which part of its object it is, so whole pieces read as one surfboard or palm tree, and leftover squares after a line clear still look right.
 
 ## Controls
 
@@ -25,10 +39,13 @@ On phones, on-screen buttons appear below the board.
 
 - 10×20 board, seven piece shapes with a 7-bag randomizer
 - Ghost piece, next-piece preview, simple wall kicks
+- Wave-foam sweep animation when rows clear
 - Score, lines, levels (speed increases every 10 lines), best score saved locally
 
 ## Files
 
 - `index.html` — page layout
-- `style.css` — styling
+- `style.css` — beach styling
 - `game.js` — game logic and rendering
+
+Add `#debug` to the URL to expose a `window.surfStack` testing hook in the console.
