@@ -32,6 +32,8 @@ Pieces are drawn in code on the canvas (no image files). Each square remembers w
 | Space | Hard drop |
 | P / Esc | Pause |
 | Enter | Start |
+| M | Mute / unmute |
+| O | Ocean background sound on / off |
 
 On phones, on-screen buttons appear below the board.
 
@@ -40,6 +42,8 @@ On phones, on-screen buttons appear below the board.
 - 10×20 board, seven piece shapes with a 7-bag randomizer
 - Ghost piece, next-piece preview, simple wall kicks
 - Wave-foam sweep animation when rows clear
+- Synthesized sound effects (Web Audio API, no audio files): wooden tick, swish, sand thud, wave crash, ukulele-style level-up, wipeout splash
+- Optional ambient ocean sound; mute and ocean settings are remembered
 - Score, lines, levels (speed increases every 10 lines), best score saved locally
 
 ## Files
@@ -47,5 +51,6 @@ On phones, on-screen buttons appear below the board.
 - `index.html` — page layout
 - `style.css` — beach styling
 - `game.js` — game logic and rendering
+- `audio.js` — sound engine
 
 Add `#debug` to the URL to expose a `window.surfStack` testing hook in the console.

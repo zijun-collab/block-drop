@@ -147,3 +147,18 @@ kbd {
   .side { flex-basis: 100px; }
   h1 { font-size: 2.1rem; }
 }
+
+.sound { display: flex; flex-direction: column; gap: 6px; }
+.toggle {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 0.8rem;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--sand-edge);
+  box-shadow: 0 2px 0 var(--sand-edge);
+  text-align: left;
+}
+.toggle[aria-pressed="true"] { background: #d8f3f0; border-color: #7cc8c0; box-shadow: 0 2px 0 #7cc8c0; }
+.toggle:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--sand-edge); }
